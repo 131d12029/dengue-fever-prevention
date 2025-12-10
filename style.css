@@ -1,0 +1,872 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft JhengHei', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #e8f5e9 0%, #fff9c4 100%);
+}
+
+header {
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.1);
+}
+
+nav a:hover, nav a.active {
+    background: white;
+    color: #66bb6a;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: #66bb6a;
+    margin-bottom: 1rem;
+}
+
+.hero-icon {
+    font-size: 5rem;
+    margin: 1rem 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    color: #66bb6a;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: #66bb6a;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    margin-top: 1rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background: #4caf50;
+    transform: scale(1.05);
+}
+
+.content-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.content-section h2 {
+    color: #66bb6a;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    border-left: 5px solid #66bb6a;
+    padding-left: 1rem;
+}
+
+.content-section h3 {
+    color: #555;
+    margin: 1.5rem 0 1rem;
+    font-size: 1.3rem;
+}
+
+.info-box {
+    background: #e8f5e9;
+    border-left: 4px solid #66bb6a;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 5px;
+}
+
+.warning-box {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 5px;
+}
+
+.danger-box {
+    background: #ffebee;
+    border-left: 4px solid #f44336;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 5px;
+}
+
+ul.feature-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul.feature-list li {
+    padding: 0.8rem 0 0.8rem 2.5rem;
+    position: relative;
+}
+
+ul.feature-list li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #66bb6a;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 2rem 0;
+}
+
+.timeline:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #66bb6a;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1rem 0 1rem 2rem;
+}
+
+.timeline-item:before {
+    content: "";
+    position: absolute;
+    left: -0.6rem;
+    top: 1.5rem;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #66bb6a;
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px #66bb6a;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.step-card {
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.step-number {
+    font-size: 3rem;
+    font-weight: bold;
+    opacity: 0.3;
+}
+
+.step-card h4 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+footer {
+    background: #424242;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin: 0.5rem 0;
+    opacity: 0.9;
+}
+
+.author-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.author-avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+/* ========== 團隊成員卡片 ========== */
+.team-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.member-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(102, 187, 106, 0.3);
+}
+
+.member-avatar {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 4px 15px rgba(102, 187, 106, 0.3);
+}
+
+.member-card h4 {
+    color: #2d5016;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.member-role {
+    color: #66bb6a;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.member-info {
+    text-align: left;
+    background: #f1f8e9;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.member-info p {
+    margin: 0.8rem 0;
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ========== 載入動畫 ========== */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.mosquito-animation {
+    font-size: 5rem;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+.loading-content h2 {
+    font-size: 2rem;
+    margin: 1rem 0;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading-bar {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    margin: 1.5rem auto;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    animation: loading 2s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        width: 0%;
+    }
+    50% {
+        width: 70%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+.loading-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ========== 回到頂部按鈕 ========== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+}
+
+.back-to-top:active {
+    transform: translateY(-2px);
+}
+
+.back-to-top span {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-3px);
+    }
+}
+
+/* ========== 滾動動畫 ========== */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-animate.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 為不同元素添加延遲效果 */
+.card-grid.scroll-animate .card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card-grid.animated .card:nth-child(1) {
+    animation: fadeInUp 0.6s ease forwards 0.1s;
+}
+
+.card-grid.animated .card:nth-child(2) {
+    animation: fadeInUp 0.6s ease forwards 0.2s;
+}
+
+.card-grid.animated .card:nth-child(3) {
+    animation: fadeInUp 0.6s ease forwards 0.3s;
+}
+
+.card-grid.animated .card:nth-child(4) {
+    animation: fadeInUp 0.6s ease forwards 0.4s;
+}
+
+.card-grid.animated .card:nth-child(5) {
+    animation: fadeInUp 0.6s ease forwards 0.5s;
+}
+
+.card-grid.animated .card:nth-child(6) {
+    animation: fadeInUp 0.6s ease forwards 0.6s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Timeline 項目動畫 */
+.timeline.scroll-animate .timeline-item {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline.animated .timeline-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline.animated .timeline-item:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.timeline.animated .timeline-item:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.timeline.animated .timeline-item:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.timeline.animated .timeline-item:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+/* ========== 數據統計樣式 ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+}
+
+.stat-card-1::before {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+}
+
+.stat-card-2::before {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+.stat-card-3::before {
+    background: linear-gradient(135deg, #95e1d3 0%, #38ada9 100%);
+}
+
+.stat-card-4::before {
+    background: linear-gradient(135deg, #ffd93d 0%, #ffb740 100%);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0.5rem 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.stat-card-1 .stat-number {
+    color: #ff6b6b;
+}
+
+.stat-card-2 .stat-number {
+    color: #4ecdc4;
+}
+
+.stat-card-3 .stat-number {
+    color: #38ada9;
+}
+
+.stat-card-4 .stat-number {
+    color: #ffc107;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.stat-sublabel {
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 0.3rem;
+}
+
+/* 圖表容器 */
+.chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 2rem 0;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.chart-btn {
+    padding: 0.6rem 1.5rem;
+    background: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    color: #666;
+    font-weight: 500;
+}
+
+.chart-btn:hover {
+    background: #e8f5e9;
+    border-color: #66bb6a;
+    color: #66bb6a;
+}
+
+.chart-btn.active {
+    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+    border-color: #66bb6a;
+    color: white;
+}
+
+#dengueChart {
+    max-height: 400px;
+}
+
+/* 高峰統計 */
+.peak-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.peak-item {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+}
+
+.peak-item strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ff9800;
+}
+
+.peak-item span {
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: 600;
+}
+
+/* 數據卡片動畫 */
+.stats-grid.scroll-animate .stat-card {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stats-grid.animated .stat-card:nth-child(1) {
+    animation: scaleIn 0.6s ease forwards 0.1s;
+}
+
+.stats-grid.animated .stat-card:nth-child(2) {
+    animation: scaleIn 0.6s ease forwards 0.2s;
+}
+
+.stats-grid.animated .stat-card:nth-child(3) {
+    animation: scaleIn 0.6s ease forwards 0.3s;
+}
+
+.stats-grid.animated .stat-card:nth-child(4) {
+    animation: scaleIn 0.6s ease forwards 0.4s;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .author-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+
+    .loading-bar {
+        width: 250px;
+    }
+
+    .loading-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .mosquito-animation {
+        font-size: 4rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+
+    .chart-container {
+        padding: 1rem;
+    }
+
+    .chart-controls {
+        justify-content: center;
+    }
+
+    .chart-btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+}
